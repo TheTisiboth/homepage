@@ -24,7 +24,7 @@ Dashboard displaying Pi5 system metrics with graphs and a curated list of hosted
 
 ## Port
 
-Set `APP_PORT` in `.env` to serve the homepage dashboard on a different external port (default 3003; container stays on 3000). Glances (61208) and netdata (19999) keep their fixed ports.
+Set `APP_PORT` in `.env` to serve the homepage dashboard on a different external port (default 3003; container stays on 3000). Glances and Netdata publish no host port and have no public domain: they are only reachable on `dokploy-network` (homepage reads Glances at `http://glances:61208`).
 
 Dokploy automatically:
 - Creates dokploy-network
@@ -68,7 +68,7 @@ To re-enable auto-discovery later, create `config/docker.yaml` with a `socket:
 ## Services
 
 - **homepage**: Main dashboard (https://dashboard.leojan.fr or http://192.168.178.13:$APP_PORT)
-- **netdata**: Real-time performance monitoring (https://netdata.leojan.fr or http://192.168.178.13:19999)
+- **netdata**: Real-time performance monitoring (internal only, no public URL or host port)
   - 1000+ metrics tracked
   - Interactive charts with 1-second granularity
   - Zero configuration needed
@@ -96,7 +96,6 @@ Config auto-syncs from repo on every deploy:
 ## Notes
 
 - Homepage: https://dashboard.leojan.fr (or `APP_PORT` locally, default 3003)
-- Netdata: https://netdata.leojan.fr (or port 19999 locally)
 - Uses dokploy-network for container integration
 - Glances provides detailed metrics with 2-second refresh
 - Netdata provides 1000+ metrics with 1-second granularity
