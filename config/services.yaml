@@ -62,18 +62,6 @@
           refreshInterval: 5000
 
 - Monitoring:
-    - Netdata:
-        icon: netdata.png
-        description: Real-time performance monitoring
-        server: my-docker
-        container: netdata
-
-    - Glances:
-        icon: si-grafana
-        description: System monitoring dashboard
-        server: my-docker
-        container: glances
-
     - Grafana:
         icon: grafana.png
         href: https://grafana.leojan.fr
