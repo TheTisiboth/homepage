@@ -17,8 +17,7 @@
     units: metric
     cache: 5
 
-# Compact at-a-glance header block (live time-series graphs are the chart cards
-# in the "System" group — see services.yaml).
+# Compact at-a-glance header block
 - resources:
     cpu: true
     memory: true
